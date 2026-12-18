@@ -16,6 +16,22 @@ def part_1(input_data: str) -> int:
         position = position + distance_to_next(relative_position, char)
     return position
 
+def part_2(input_data: str) -> int:
+    position = 0
+    counts: dict[str, int] = {}
+    for value in input_data:
+        counts[value.strip()] = (counts.get(value.strip()) or 0) + 1
+    unique = set(counts)
+    result = 0
+    while unique.__len__():
+        distances = {k:distance_to_next(position, k) for k in unique}
+        index = list(distances.values()).index(max(distances.values()))
+        key = list(distances.keys())[index]
+        result = result + distances[key] + (counts[key] - 1) * 6
+        position = order.index(key)
+        unique.remove(key)
+    return result
+
 def run_part(run: Callable[[str], int], examples: dict[str, int]) -> int:
     for instruction in examples:
         expected_result = examples[instruction]
@@ -26,4 +42,5 @@ def run_part(run: Callable[[str], int], examples: dict[str, int]) -> int:
     return run(lines)
 
 if __name__ == "__main__":
-    print('part 1', run_part(part_1, {'obbvb': 16, 'roygbv': 11, 'vbgyor': 30, 'vvvvvv': 35}))
+    print('part 1:', run_part(part_1, {'obbvb': 16, 'roygbv': 11, 'vbgyor': 30, 'vvvvvv': 35}))
+    print('part 2:', run_part(part_2, {'rybryb': 32, 'vrvbvg': 33, 'groovyyoyo': 55, 'roygbvroygbvroygbv': 103}))
