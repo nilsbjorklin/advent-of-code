@@ -1,5 +1,9 @@
 import os
 from typing import Callable
+def get_data(file_name: str = 'data') -> list[str]:
+    return [line.strip() for line in open(f"{os.path.dirname(__file__)}/{file_name}", "r").readlines()]
+example_data = get_data("data_example")
+data = get_data()
 
 def find_known_points(directions: list[str]) -> dict[str, tuple[int, ...]]:
     return {
@@ -66,7 +70,6 @@ def part_1(directions: list[str]) -> str:
         raise ValueError('SHOVEL not found')
 
 def run_part(run: Callable[[list[str]], str], expected_result: str) -> str:
-    example_data = [line.strip() for line in open(f"{os.path.dirname(__file__)}/data_example", "r").readlines()]
     example_result = run(example_data)
     if( example_result != expected_result):
         raise ValueError(f'Expected example result to be {expected_result} but got {example_result}')
